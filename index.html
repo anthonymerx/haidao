@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8"><script>(function (c, w) {var d = w.document.documentElement, s = null, has = Object.prototype.hasOwnProperty;try { s = JSON.parse(w.localStorage.getItem(c.k)); } catch (e) {}if (!s || typeof s !== "object" || Array.isArray(s)) s = {};function q(m) { try { return w.matchMedia(m).matches; } catch (e) { return false; } }function step(v) { return typeof v === "number" && v % 1 === 0 && v >= 0 && v < c.n ? v : c.s; }var theme = typeof s.theme === "string" && has.call(c.t, s.theme) ? s.theme : q("(prefers-color-scheme: dark)") ? "dark" : "light";var hidden = [], i, k, n;if (Array.isArray(s.hidden)) for (i = 0; i < c.a.length; i++) if (c.l.indexOf(c.a[i]) >= 0 && s.hidden.indexOf(c.a[i]) >= 0) hidden.push(c.a[i]);if (c.l.length && hidden.length >= c.l.length) hidden = [];var a = {"data-theme": theme,"data-scheme": c.t[theme],"data-motion": s.motion === "full" || s.motion === "reduced" ? s.motion : q("(prefers-reduced-motion: reduce)") ? "reduced" : "full","data-kit-text": String(step(s.text)),"data-kit-labels": String(step(s.labels)),"data-kit-hide": hidden.length ? hidden.join(" ") : null,"data-kit-typeface": c.f && s.typeface === "alternative" ? "alternative" : null};var o = s.options && typeof s.options === "object" && !Array.isArray(s.options) ? s.options : {};for (k in c.o) if (has.call(c.o, k)) a["data-opt-" + k] = String(c.o[k].indexOf(o[k]) >= 0 ? o[k] : c.d[k]);for (n in a) if (has.call(a, n)) { if (a[n] === null) d.removeAttribute(n); else d.setAttribute(n, a[n]); }})({"k":"officina:haidao:settings:v1","t":{"light":"light","dark":"dark"},"a":["original","transliteration","translation"],"l":["original","transliteration","translation"],"f":false,"n":4,"s":1,"o":{},"d":{}}, window);</script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f3f6f3">
     <meta
@@ -10,8 +10,8 @@
     >
     <link rel="icon" type="image/svg+xml" href="/haidao/favicon.svg">
     <title>Haidao — Check the second sighting</title>
-    <script type="module" crossorigin src="/haidao/assets/index-Dtxgjq6R.js"></script>
-    <link rel="stylesheet" crossorigin href="/haidao/assets/index-C-39hrMN.css">
+    <script type="module" crossorigin src="/haidao/assets/index-DJ4mX9Yh.js"></script>
+    <link rel="stylesheet" crossorigin href="/haidao/assets/index-CfqWGlCa.css">
   </head>
   <body>
     <a class="skip" href="#survey">Skip to the survey</a>
@@ -21,6 +21,10 @@
         <a href="#survey">Survey</a><a href="#reading">Read</a><a href="#uncertainty">Uncertainty</a
         ><a href="#save">Keep a copy</a>
       </nav>
+      <div class="header-tools">
+        <div id="kit-mark"></div>
+        <div id="kit-settings"></div>
+      </div>
     </header>
     <main>
       <section class="intro" aria-labelledby="intro-title">
@@ -35,8 +39,8 @@
           <a class="start" href="#survey">Work the survey <span aria-hidden="true">↓</span></a>
         </div>
         <aside class="opening-note">
-          <p lang="zh-Hant">相多為法</p>
-          <p>“Use the excess as divisor.”</p>
+          <p lang="zh-Hant" data-kit-layer="original">相多為法</p>
+          <p data-kit-layer="translation">“Use the excess as divisor.”</p>
           <p>But the excess of <em>what</em>?</p>
           <a href="#reading">Read the words beside the witness →</a>
         </aside>
@@ -348,16 +352,16 @@
       </section>
     </main>
     <footer>
+      <div id="kit-more"></div>
       <p>
-        Haidao · Original model, diagrams and English © 2026 Anthony Mercer ·
-        <a href="https://github.com/antonsoo/haidao">Source and review</a>
-        · PolyForm Noncommercial. Whole source photographs are public domain; fonts retain their OFL
-        notices.
+        Haidao: original model, diagrams and English © 2026 Anthony Mercer. Whole source photographs
+        are public domain; fonts retain their OFL notices.
       </p>
       <p>
         Learning from an idealized historical exercise. No island location, actual expedition,
         historical instrument diagram or absolute length standard is inferred.
       </p>
+      <div id="kit-footer"></div>
     </footer>
     <noscript
       ><p class="noscript">
