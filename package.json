@@ -30,10 +30,12 @@
     "format": "biome check --write .",
     "typecheck": "tsc --noEmit",
     "test": "node --import tsx --test tests/*.test.ts",
-    "check": "npm run lint && npm run typecheck && npm test && npm run build",
+    "check": "npm run kit:check && npm run lint && npm run typecheck && npm test && npm run build",
     "verify:survey": "node --import tsx scripts/survey-cases.ts | python3 scripts/survey-oracle.py",
     "test:browser": "node scripts/browser-check.mjs",
-    "verify:sources": "node scripts/source-guards.mjs"
+    "verify:sources": "node scripts/source-guards.mjs",
+    "kit:check": "node src/kit/kit-check.mjs",
+    "test:kit": "node src/kit/kit-browser-check.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.0",

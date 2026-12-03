@@ -9,16 +9,82 @@
   src: url("/fonts/HaidaoCJK.woff2") format("woff2");
   font-display: swap;
 }
+/* Colours are workshop-kit tokens (src/kit/tokens.css), set here for Haidao's two themes. */
+:root,
+[data-theme="light"] {
+  --kit-ground: #f3f6f3;
+  --kit-surface: #e5eee7;
+  --kit-ink: #203b43;
+  --kit-muted: #425f65;
+  --kit-rule: #bdcdcb;
+  --kit-accent: #006c74;
+  --kit-accent-ink: #f3f6f3;
+  --kit-positive: #005b62;
+  --kit-warning: #853414;
+  --kit-focus: #bb6226;
+  --line: var(--kit-rule);
+  --teal: var(--kit-accent);
+  --rust: #99401f;
+  --rule-strong: #809b9d;
+  --field: #e7efea;
+  --hover: #e0ebe5;
+  --pressed-hover: #38565b;
+  --frame: #d4ddd7;
+  --frame-rule: #a1b5af;
+  --check-rule: #a6bcaf;
+  --table-rule: #a5bab1;
+  --notice: #f4e4ce;
+  /* Diagram ink on the page; saved SVG and reading copies keep their literal colours. */
+  --fig-front: #007d85;
+  --fig-rear: #ad4d2c;
+  --fig-ground: #899a9c;
+  --fig-ghost: #687f86;
+  --fig-dim: #637c80;
+  --fig-red: #973e25;
+  --fig-shade: #dce9e1;
+  --fig-axis: #8aaba8;
+}
+/* Night ink: the same survey on a deep blue-green ground. Screen only, so printing stays on paper. */
+@media screen {
+  [data-theme="dark"] {
+    --kit-ground: #0e1a1c;
+    --kit-surface: #142629;
+    --kit-ink: #d9e6e1;
+    --kit-muted: #9db4b0;
+    --kit-rule: #2c4246;
+    --kit-accent: #4fc0c3;
+    --kit-accent-ink: #0e1a1c;
+    --kit-positive: #6cd3c9;
+    --kit-warning: #f0a27b;
+    --kit-focus: #f09a55;
+    --rust: #ec9a72;
+    --rule-strong: #4c6a6d;
+    --field: #12252a;
+    --hover: #1b3136;
+    --pressed-hover: #b8cdc8;
+    --frame: #0a1416;
+    --frame-rule: #3a5458;
+    --check-rule: #3a5458;
+    --table-rule: #3a5458;
+    --notice: #3d2a17;
+    --fig-front: #42c4c9;
+    --fig-rear: #ec8a62;
+    --fig-ground: #5f7a7d;
+    --fig-ghost: #7f999d;
+    --fig-dim: #86a1a4;
+    --fig-red: #f08a6a;
+    --fig-shade: #17343a;
+    --fig-axis: #4e6e72;
+  }
+}
 :root {
+  --kit-root-size: 18px;
+  --kit-font-ui: Atkinson, Haidao, sans-serif;
   font-family: Atkinson, Haidao, sans-serif;
-  color: #203b43;
-  background: #f3f6f3;
+  color: var(--kit-ink);
+  background: var(--kit-ground);
   font-synthesis: none;
   line-height: 1.55;
-  font-size: 18px;
-  --line: #bdcdcb;
-  --teal: #006c74;
-  --rust: #99401f;
 }
 * {
   box-sizing: border-box;
@@ -51,7 +117,7 @@ button:disabled {
 button,
 select,
 input {
-  border: 1px solid #809b9d;
+  border: 1px solid var(--rule-strong);
   border-radius: 2px;
   background: transparent;
   color: inherit;
@@ -61,23 +127,23 @@ button {
   min-height: 44px;
 }
 button:hover:not(:disabled) {
-  background: #e0ebe5;
+  background: var(--hover);
 }
 button[aria-pressed="true"] {
-  background: #203b43;
-  color: #f3f6f3;
+  background: var(--kit-ink);
+  color: var(--kit-ground);
 }
 button[aria-pressed="true"]:hover:not(:disabled) {
-  background: #38565b;
-  color: #f3f6f3;
+  background: var(--pressed-hover);
+  color: var(--kit-ground);
 }
 button.primary {
-  background: #203b43;
-  color: #f3f6f3;
-  border-color: #203b43;
+  background: var(--kit-ink);
+  color: var(--kit-ground);
+  border-color: var(--kit-ink);
 }
 button.primary:hover {
-  background: #38565b;
+  background: var(--pressed-hover);
 }
 a {
   color: var(--teal);
@@ -87,7 +153,7 @@ a:hover {
   text-decoration-thickness: 2px;
 }
 :focus-visible {
-  outline: 3px solid #bb6226;
+  outline: 3px solid var(--kit-focus);
   outline-offset: 4px;
 }
 p {
@@ -136,7 +202,7 @@ nav a {
 .skip {
   position: absolute;
   top: -100px;
-  background: #f3f6f3;
+  background: var(--kit-ground);
   padding: 1rem;
   z-index: 10;
 }
@@ -191,7 +257,7 @@ nav a {
   font-size: 0.85rem;
 }
 .section {
-  border-top: 1px solid #809b9d;
+  border-top: 1px solid var(--rule-strong);
   padding-block: 2.6rem 4rem;
 }
 .section-heading {
@@ -241,14 +307,14 @@ nav a {
   display: block;
   width: 100%;
   padding: 0.5rem 0.65rem;
-  background: #e7efea;
+  background: var(--field);
   font-size: 1.35rem;
   font-weight: 500;
 }
 .unit-note {
   font-size: 0.85rem;
   max-width: 62rem;
-  color: #425f65;
+  color: var(--kit-muted);
   margin-block: 1.6rem 2rem;
 }
 .survey-layout {
@@ -287,7 +353,7 @@ figcaption {
 }
 .operation {
   padding: 1.2rem 1.4rem;
-  background: #e5eee7;
+  background: var(--kit-surface);
   min-width: 0;
 }
 .operation > .eyebrow {
@@ -308,7 +374,7 @@ figcaption {
 }
 .stage-name {
   font-size: 0.85rem;
-  color: #425f65;
+  color: var(--kit-muted);
   margin-block: 1.7rem 0.2rem;
 }
 .operation h3 {
@@ -340,7 +406,7 @@ figcaption {
   font-size: 0.85rem;
 }
 .check {
-  border-top: 1px solid #a6bcaf;
+  border-top: 1px solid var(--check-rule);
   padding-top: 0.7rem;
   margin-top: 0.8rem;
 }
@@ -351,10 +417,10 @@ figcaption {
   font-size: 0.9rem;
 }
 .check.bad {
-  color: #853414;
+  color: var(--kit-warning);
 }
 .check.good {
-  color: #005b62;
+  color: var(--kit-positive);
 }
 .check-data {
   font-variant-numeric: tabular-nums;
@@ -397,7 +463,7 @@ details > p {
 select {
   max-width: 100%;
   padding: 0.55rem 0.65rem;
-  background: #e7efea;
+  background: var(--field);
 }
 #reading-choice {
   width: 100%;
@@ -441,11 +507,11 @@ select {
 }
 .words dd span {
   display: block;
-  color: #425f65;
+  color: var(--kit-muted);
 }
 .source-location {
   font-size: 0.78rem;
-  color: #425f65;
+  color: var(--kit-muted);
 }
 .witness {
   min-width: 0;
@@ -470,8 +536,8 @@ select {
 .source-frame {
   height: 510px;
   overflow: auto;
-  background: #d4ddd7;
-  border: 1px solid #a1b5af;
+  background: var(--frame);
+  border: 1px solid var(--frame-rule);
   scrollbar-gutter: stable;
 }
 .source-frame img {
@@ -512,7 +578,7 @@ select {
   min-height: 36px;
 }
 #bounds {
-  background: #e5eee7;
+  background: var(--kit-surface);
   padding: 1.3rem 1.5rem;
 }
 #bounds h3 {
@@ -530,7 +596,7 @@ select {
 .data-table th,
 .data-table td {
   text-align: left;
-  border-bottom: 1px solid #a5bab1;
+  border-bottom: 1px solid var(--table-rule);
   padding: 0.65rem 0.3rem;
   vertical-align: top;
   overflow-wrap: anywhere;
@@ -565,7 +631,7 @@ footer p {
   display: none;
 }
 #address-warning {
-  background: #f4e4ce;
+  background: var(--notice);
   padding: 1rem;
 }
 .noscript {
@@ -605,7 +671,7 @@ footer p {
 }
 @media (max-width: 650px) {
   :root {
-    font-size: 17px;
+    --kit-root-size: 17px;
   }
   header {
     display: block;
@@ -752,7 +818,7 @@ footer p {
   }
   body {
     font-size: 11pt;
-    background: #f3f6f3;
+    background: var(--kit-ground);
   }
   #offline-status,
   #offline-check,
@@ -821,7 +887,7 @@ fieldset#divisors {
   padding-bottom: 0.75rem;
 }
 .error-explorer {
-  border-top: 1px solid var(--line, #a5bab1);
+  border-top: 1px solid var(--line);
   padding-top: 2rem;
 }
 #error-diagram {
@@ -847,4 +913,96 @@ fieldset#divisors {
     display: block;
     font-size: 0.8rem;
   }
+}
+
+/* Workshop kit: shelf mark and Settings in the header, related workshops and the shelf footer below. */
+header {
+  flex-wrap: wrap;
+  row-gap: 0.75rem;
+}
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+footer #kit-more {
+  padding-block: 2.5rem 2rem;
+}
+footer .kit-footer {
+  padding-block: 1rem 2.5rem;
+}
+@media (max-width: 650px) {
+  .header-tools {
+    justify-content: space-between;
+    margin-top: 1rem;
+  }
+}
+
+/* Diagrams: the SVG's own <style> and attributes hold the light colours that saved files keep;
+   on the page these id-scoped rules outrank them and follow the theme and the label size. */
+:is(#overview, #retreats, #error-diagram) svg > rect:first-of-type {
+  fill: var(--kit-ground);
+}
+:is(#overview, #retreats) svg text {
+  fill: var(--kit-ink);
+  font-size: calc(16px * var(--kit-label-scale));
+}
+:is(#overview, #retreats) svg .label {
+  font-size: calc(15px * var(--kit-label-scale));
+}
+:is(#overview, #retreats) svg .small {
+  font-size: calc(13px * var(--kit-label-scale));
+}
+:is(#overview, #retreats) svg :is(.pole, .candidate) {
+  stroke: var(--kit-ink);
+}
+:is(#overview, #retreats) svg .point {
+  fill: var(--kit-ink);
+}
+:is(#overview, #retreats) svg .ground {
+  stroke: var(--fig-ground);
+}
+:is(#overview, #retreats) svg .front {
+  stroke: var(--fig-front);
+}
+:is(#overview, #retreats) svg .rear {
+  stroke: var(--fig-rear);
+}
+:is(#overview, #retreats) svg .ghost {
+  stroke: var(--fig-ghost);
+}
+:is(#overview, #retreats) svg .dim {
+  stroke: var(--fig-dim);
+}
+:is(#overview, #retreats) svg [fill="#007d85"] {
+  fill: var(--fig-front);
+}
+:is(#overview, #retreats) svg [fill="#ad4d2c"] {
+  fill: var(--fig-rear);
+}
+#error-diagram svg text {
+  fill: var(--kit-ink);
+  font-size: calc(15px * var(--kit-label-scale));
+}
+#error-diagram svg .tiny {
+  font-size: calc(13px * var(--kit-label-scale));
+}
+#error-diagram svg [stroke="#8aaba8"] {
+  stroke: var(--fig-axis);
+}
+#error-diagram svg [fill="#dce9e1"] {
+  fill: var(--fig-shade);
+}
+#error-diagram svg [stroke="#006c74"] {
+  stroke: var(--kit-accent);
+}
+#error-diagram svg [stroke="#973e25"] {
+  stroke: var(--fig-red);
+}
+#error-diagram svg [fill="#203b43"] {
+  fill: var(--kit-ink);
+  stroke: var(--kit-ground);
+}
+#error-diagram svg text[style] {
+  fill: var(--fig-red) !important;
 }

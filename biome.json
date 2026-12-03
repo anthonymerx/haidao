@@ -8,7 +8,8 @@
       "*.ts",
       "*.json",
       "*.html",
-      "!package-lock.json"
+      "!package-lock.json",
+      "!src/kit"
     ]
   },
   "formatter": {
@@ -51,6 +52,9 @@
         "rules": {
           "style": {
             "noDescendingSpecificity": "off"
+          },
+          "complexity": {
+            "noImportantStyles": "off"
           }
         }
       }

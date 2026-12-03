@@ -32,6 +32,16 @@ Open `http://127.0.0.1:4333/haidao/`. `npm run build` creates the static site in
 `dist/`; `npm run preview` serves that build on the same port. The browser app has
 no framework runtime, account, analytics or third-party network requirement.
 
+## Settings
+
+The Settings button (top right) changes the theme (System, Light or a dark "night ink"),
+the text size, the size of diagram labels, which of the Classical Chinese, the pinyin in the
+word lists and the English are shown, and motion. Choices are kept in this browser only and
+apply before the page is drawn. Saved SVG and reading copies keep their light colours whatever
+the theme. Settings and the shelf links come from the workshop kit shared by the Officina
+workshops, vendored in `src/kit/` under its own MIT licence (`src/kit/LICENSE`);
+`npm run kit:check` fails if that copy is edited by hand.
+
 ## Try the two divisors
 
 1. Keep **Source exercise**. Advance through the six operations. The difference

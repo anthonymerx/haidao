@@ -2,6 +2,8 @@ import { createHash } from "node:crypto";
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { defineConfig, type Plugin } from "vite";
+import { workshopKit } from "./src/kit/vite.ts";
+import { kitConfig } from "./src/kit.config.ts";
 
 const manifestFile = resolve("public/source-manifest.json");
 function editionId(): string {
@@ -74,6 +76,6 @@ function edition(): Plugin {
 }
 export default defineConfig({
   base: "/haidao/",
-  plugins: [retainedManifest(), edition()],
+  plugins: [workshopKit(kitConfig), retainedManifest(), edition()],
   build: { target: "es2023" },
 });

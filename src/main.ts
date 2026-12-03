@@ -1,3 +1,5 @@
+import "./kit/tokens.css";
+import "./kit/kit.css";
 import "./style.css";
 import { manifest, verified } from "./assets.ts";
 import { h, readingMarkup, readings, stages } from "./content.ts";
@@ -15,6 +17,16 @@ import {
 } from "./core/survey.ts";
 import { overview, retreats } from "./drawing.ts";
 import { csv, download, readingFile, type SaveOptions, svgFile } from "./files.ts";
+import { startSettings } from "./kit/dom.ts";
+import { mountSettings } from "./kit/panel.ts";
+import shelfData from "./kit/shelf.json";
+import {
+  mountFooter,
+  mountMoreWorkshops,
+  mountShelfMark,
+  type ShelfSnapshot,
+} from "./kit/shelf.ts";
+import { kitConfig } from "./kit.config.ts";
 import { mountOffline } from "./offline.ts";
 import { boundsMarkup, calculation, checks, isSource } from "./presentation.ts";
 
@@ -25,6 +37,17 @@ function el<T extends HTMLElement = HTMLElement>(id: string): T {
   if (!value) throw new Error(`Missing ${id}`);
   return value as T;
 }
+const shelf = shelfData as ShelfSnapshot;
+const kit = startSettings(kitConfig);
+mountSettings(el("kit-settings"), kit);
+mountShelfMark(el("kit-mark"), shelf);
+mountMoreWorkshops(el("kit-more"), shelf);
+mountFooter(el("kit-footer"), shelf, {
+  licence: "PolyForm Noncommercial 1.0.0",
+  repository: "https://github.com/antonsoo/haidao",
+  sources: "https://github.com/antonsoo/haidao#license-and-sources",
+  language: "Classical Chinese",
+});
 const parsed = parse(location.search);
 let state = parsed.state;
 let sourceRequest: AbortController | undefined;

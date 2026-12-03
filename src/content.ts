@@ -177,5 +177,5 @@ export const h = (value: unknown): string =>
 export function readingMarkup(index: number): string {
   const r = readings[index];
   if (!r) throw new RangeError("Unknown reading.");
-  return `<p class="eyebrow">${h(r.voice)}</p><h3>${h(r.title)}</h3><p class="chinese" lang="zh-Hant">${h(r.chinese)}</p><p class="translation">${h(r.english)}</p><p>${h(r.note)}</p><dl class="words">${r.words.map(([word, pinyin, meaning]) => `<div><dt lang="zh-Hant">${h(word)}</dt><dd><span>${h(pinyin)}</span> ${h(meaning)}</dd></div>`).join("")}</dl><p class="source-location">Opening ${r.page} · ${h(r.location)}</p>`;
+  return `<p class="eyebrow">${h(r.voice)}</p><h3>${h(r.title)}</h3><p class="chinese" lang="zh-Hant" data-kit-layer="original">${h(r.chinese)}</p><p class="translation" data-kit-layer="translation">${h(r.english)}</p><p>${h(r.note)}</p><dl class="words">${r.words.map(([word, pinyin, meaning]) => `<div><dt lang="zh-Hant">${h(word)}</dt><dd><span data-kit-layer="transliteration">${h(pinyin)}</span> ${h(meaning)}</dd></div>`).join("")}</dl><p class="source-location">Opening ${r.page} · ${h(r.location)}</p>`;
 }

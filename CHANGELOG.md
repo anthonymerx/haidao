@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Add Settings (the shared workshop kit): Light, Dark ("night ink") or System theme,
+  text size, diagram label size, Classical Chinese, pinyin and English shown or hidden,
+  and reduced motion. Choices are kept in this browser and apply before the first paint.
+  Diagrams follow the theme on the page; saved SVG and reading copies keep their colours.
+- Link to Officina and to three related workshops, with one shared footer.
+
 - Select independent front and rear errors throughout the allowed square;
   keep an equal selected pair distinct from the shared-error assumption.
   Earlier single-probe addresses preserve their opposing pair.
