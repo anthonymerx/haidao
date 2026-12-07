@@ -1,29 +1,29 @@
 {
-  "officina": "https://antonsoo.github.io/officina/",
+  "officina": "https://anthonymerx.github.io/officina/",
   "self": {
     "name": "haidao",
     "label": "Haidao",
     "description": "Test Liu Hui’s sea-island recipe against two sightings, read Classical Chinese, and compare independent errors with shared additive offsets.",
-    "url": "https://antonsoo.github.io/haidao/"
+    "url": "https://anthonymerx.github.io/haidao/"
   },
   "related": [
     {
       "name": "dioptra",
       "label": "Dioptra",
       "description": "Calibrate Hero’s distance counter by trial: keep its pointers and change the distance scale. Compare Frontinus’s Latin pipe names, circular openings and relative delivery; also measure water supply and tunnel routes.",
-      "url": "https://antonsoo.github.io/dioptra/"
+      "url": "https://anthonymerx.github.io/dioptra/"
     },
     {
       "name": "syngraphe",
       "label": "Syngraphe",
       "description": "Read a Greek storehouse programme through measured drawings and moving sightlines. Test inclusive dimensions, exceptional segments and chests with different opening faces beside whole printed pages.",
-      "url": "https://antonsoo.github.io/syngraphe/"
+      "url": "https://anthonymerx.github.io/syngraphe/"
     },
     {
       "name": "stoicheia",
       "label": "Stoicheia",
       "description": "Double a polygon’s sides, then change one root estimate: does Archimedes’ circle bound still have a proof? Read the Greek and Latin, inspect ten original pages and save the complete illustrated argument.",
-      "url": "https://antonsoo.github.io/stoicheia/"
+      "url": "https://anthonymerx.github.io/stoicheia/"
     }
   ]
 }

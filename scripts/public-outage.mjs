@@ -9,7 +9,7 @@ import { chromium, firefox } from "playwright";
 
 // Actual public TLS is tunneled unchanged, then every tunnel is destroyed and
 // new ones refused. No browser offline emulation, route fulfillment or TLS bypass.
-const base = "https://antonsoo.github.io/haidao/";
+const base = "https://anthonymerx.github.io/haidao/";
 const out = path.resolve(process.argv[2] ?? "/tmp/haidao-public-outage");
 await mkdir(out, { recursive: true });
 const sha = (bytes) => createHash("sha256").update(bytes).digest("hex");
@@ -50,12 +50,12 @@ function disconnect() {
 const server = createServer((_req, res) => res.writeHead(502).end());
 server.on("connection", track);
 server.on("connect", (req, client, head) => {
-  if (blocked || req.url !== "antonsoo.github.io:443") {
-    if (req.url === "antonsoo.github.io:443") refused++;
+  if (blocked || req.url !== "anthonymerx.github.io:443") {
+    if (req.url === "anthonymerx.github.io:443") refused++;
     client.end("HTTP/1.1 502 Bad Gateway\r\nConnection: close\r\n\r\n");
     return;
   }
-  const remote = track(connect({ host: "antonsoo.github.io", port: 443 }));
+  const remote = track(connect({ host: "anthonymerx.github.io", port: 443 }));
   remote.setTimeout(30000, () => remote.destroy());
   remote.on("error", () => client.destroy());
   remote.on("close", () => client.destroy());

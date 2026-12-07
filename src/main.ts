@@ -44,8 +44,8 @@ mountShelfMark(el("kit-mark"), shelf);
 mountMoreWorkshops(el("kit-more"), shelf);
 mountFooter(el("kit-footer"), shelf, {
   licence: "PolyForm Noncommercial 1.0.0",
-  repository: "https://github.com/antonsoo/haidao",
-  sources: "https://github.com/antonsoo/haidao#license-and-sources",
+  repository: "https://github.com/anthonymerx/haidao",
+  sources: "https://github.com/anthonymerx/haidao#license-and-sources",
   language: "Classical Chinese",
 });
 const parsed = parse(location.search);

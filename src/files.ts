@@ -35,7 +35,7 @@ export function csv(s: State): string {
     ],
     [
       "required_notice",
-      "Copyright (c) 2026 Anthony Mercer (https://github.com/antonsoo/haidao)",
+      "Copyright (c) 2026 Anthony Mercer (https://github.com/anthonymerx/haidao)",
       "",
       "Original model and teaching material; sources and fonts retain their own notices",
     ],
@@ -148,7 +148,7 @@ export function csv(s: State): string {
     );
   } else rows.push(["interval_explanation", b.explanation, "", ""]);
   rows.push(
-    ["address", `https://antonsoo.github.io/haidao/?${serialize(s)}`, "", "applied state"],
+    ["address", `https://anthonymerx.github.io/haidao/?${serialize(s)}`, "", "applied state"],
     ["source_pdf", manifest.pdf, "", "public-domain later witness"],
     ["source_pdf_sha256", manifest.pdfSha256, "", "source identity"],
   );
@@ -222,7 +222,7 @@ export async function readingFile(s: State, options: SaveOptions = {}): Promise<
 <h1>Check the second sighting.</h1>
 <p>Applied record saved at operation ${s.step} of 6: <strong>${h(stages[s.step])}</strong>. The complete calculated comparisons below are provided for inspection; they do not assert the operator finished the recipe.</p>
 <p>
-<a href="https://antonsoo.github.io/haidao/?${h(serialize(s))}">Reopen this applied state</a> · All lengths in bu; 6 chi = 1 bu, 10 chi = 1 zhang, 300 bu = 1 li. No conversion to metres.</p>
+<a href="https://anthonymerx.github.io/haidao/?${h(serialize(s))}">Reopen this applied state</a> · All lengths in bu; 6 chi = 1 bu, 10 chi = 1 zhang, 300 bu = 1 li. No conversion to metres.</p>
 <section>
 <h2>Observations and current operation</h2>
 <p>h = ${s.pole / 4}; s = ${s.gap / 4}; a = ${s.front / 4}; b = ${s.rear / 4} bu. Proposed divisor: ${h(s.choice)}.</p>${overview(s)}${retreats(s)}${calculation(s)}${checks({ ...s, step: 6 })}<h3>Modern setback intervals</h3>

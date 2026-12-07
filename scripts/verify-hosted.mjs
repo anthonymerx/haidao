@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 
-const base = process.argv[2] ?? "https://antonsoo.github.io/haidao/";
+const base = process.argv[2] ?? "https://anthonymerx.github.io/haidao/";
 const out = process.argv[3] ?? "/tmp/haidao-hosted.json";
 const sha = (bytes) => createHash("sha256").update(bytes).digest("hex");
 const rows = [];
