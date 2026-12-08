@@ -35,7 +35,7 @@ export function csv(s: State): string {
     ],
     [
       "required_notice",
-      "Copyright (c) 2026 Anthony Mercer (https://github.com/anthonymerx/haidao)",
+      "Copyright (c) 2026-2027 Anthony Mercer (https://github.com/anthonymerx/haidao)",
       "",
       "Original model and teaching material; sources and fonts retain their own notices",
     ],

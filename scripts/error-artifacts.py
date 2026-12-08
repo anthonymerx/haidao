@@ -62,7 +62,7 @@ def check_record(f):
     assert F(f['shared_lowH']) == F(f['shared_highH']) == 1255
     assert (F(f['shared_lowD']),F(f['shared_highD'])) == (30250,31250)
     assert f['license'] == 'PolyForm Noncommercial 1.0.0'
-    assert 'Copyright (c) 2026 Anthony Mercer' in f['required_notice']
+    assert 'Copyright (c) 2026-2027 Anthony Mercer' in f['required_notice']
     return f['error_model'], F(f['probe_percent'])/100, F(f.get('rear_probe_percent',str(-F(f['probe_percent']))))/100
 
 root = Path(sys.argv[1])
